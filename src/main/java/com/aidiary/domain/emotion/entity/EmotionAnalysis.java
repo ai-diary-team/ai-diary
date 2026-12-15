@@ -13,6 +13,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import jakarta.persistence.Index;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -21,7 +22,19 @@ import java.time.LocalDateTime;
 import java.util.Map;
 
 @Entity
-@Table(name = "emotion_analyses")
+@Table(
+        name = "emotion_analyses",
+        indexes = {
+                @Index(
+                        name = "idx_emotion_analyses_diary_created",
+                        columnList = "diary_id, created_at"
+                ),
+                @Index(
+                        name = "idx_emotion_analyses_created_diary",
+                        columnList = "created_at, diary_id"
+                )
+        }
+)
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class EmotionAnalysis {
