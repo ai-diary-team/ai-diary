@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1250" viewBox="0 0 1800 1250" role="img" aria-labelledby="title description">
+  <title id="title">AI Diary 상세 시스템 아키텍처</title>
+  <desc id="description">사용자 요청, Docker Compose 기반 AWS EC2 배포, GitHub Actions CI CD, Gemini 감정 분석 흐름을 보여 주는 AI Diary 아키텍처 다이어그램</desc>
+  <defs>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d5d"/></marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#377dff"/></marker>
+    <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a60dc"/></marker>
+    <marker id="arrow-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4c5668"/></marker>
+    <style>
+      .title { font: 700 39px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #1e293b; }
+      .sub { font: 500 19px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #64748b; }
+      .group { font: 700 23px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #334155; }
+      .node { font: 700 23px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #1e293b; }
+      .node-small { font: 600 18px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #334155; }
+      .detail { font: 500 16px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #64748b; }
+      .arrow-label { font: 700 16px Arial, 'Apple SD Gothic Neo', sans-serif; }
+      .legend { font: 600 16px Arial, 'Apple SD Gothic Neo', sans-serif; fill: #475569; }
+      .container { fill: #fbfdff; stroke: #94a3b8; stroke-width: 2.5; stroke-dasharray: 10 8; }
+      .ec2 { fill: #fffdf8; stroke: #f59e0b; stroke-width: 2.5; stroke-dasharray: 9 7; }
+      .compose { fill: #f8fbff; stroke: #60a5fa; stroke-width: 2; stroke-dasharray: 7 6; }
+      .card { fill: #fff; stroke: #cbd5e1; stroke-width: 2; }
+      .red { fill: none; stroke: #e85d5d; stroke-width: 3.5; marker-end: url(#arrow-red); }
+      .blue { fill: none; stroke: #377dff; stroke-width: 3.5; marker-end: url(#arrow-blue); }
+      .purple { fill: none; stroke: #8a60dc; stroke-width: 3.5; marker-end: url(#arrow-purple); }
+      .gray { fill: none; stroke: #4c5668; stroke-width: 3.5; marker-end: url(#arrow-gray); }
+    </style>
+  </defs>
+
+  <rect width="1800" height="1250" fill="#fff"/>
+  <text class="title" x="70" y="70">AI Diary · System Architecture</text>
+  <text class="sub" x="70" y="104">React · Spring Boot · FastAPI · Gemini · MySQL · Docker Compose · GitHub Actions · AWS EC2</text>
+  <line x1="70" y1="130" x2="1730" y2="130" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Legend -->
+  <rect x="1370" y="38" width="360" height="195" rx="18" fill="#fff" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 5"/>
+  <text class="node-small" x="1400" y="77">범례</text>
+  <line x1="1400" y1="108" x2="1450" y2="108" stroke="#e85d5d" stroke-width="4"/><text class="legend" x="1470" y="114">사용자 요청 · 응답</text>
+  <line x1="1400" y1="140" x2="1450" y2="140" stroke="#377dff" stroke-width="4"/><text class="legend" x="1470" y="146">CI · CD 배포</text>
+  <line x1="1400" y1="172" x2="1450" y2="172" stroke="#8a60dc" stroke-width="4"/><text class="legend" x="1470" y="178">AI 감정 분석 요청</text>
+  <line x1="1400" y1="204" x2="1450" y2="204" stroke="#4c5668" stroke-width="4"/><text class="legend" x="1470" y="210">컨테이너 내부 통신</text>
+
+  <!-- Actors and CI -->
+  <text class="group" x="150" y="190">사용자</text>
+  <circle cx="180" cy="235" r="17" fill="none" stroke="#334155" stroke-width="4"/><path d="M180 252v50m-30-26h60m-45 55l15-29 15 29" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <text class="node-small" x="180" y="365" text-anchor="middle">웹 브라우저</text>
+  <text class="detail" x="180" y="390" text-anchor="middle">React SPA 사용</text>
+
+  <text class="group" x="535" y="190">개발 · 배포</text>
+  <circle cx="575" cy="235" r="17" fill="none" stroke="#334155" stroke-width="4"/><path d="M575 252v50m-30-26h60m-45 55l15-29 15 29" fill="none" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+  <text class="node-small" x="575" y="365" text-anchor="middle">개발자</text>
+  <text class="detail" x="575" y="390" text-anchor="middle">push · merge</text>
+
+  <rect class="card" x="700" y="205" width="190" height="155" rx="18"/>
+  <circle cx="795" cy="259" r="30" fill="#24292f"/><text x="795" y="270" text-anchor="middle" fill="#fff" font-size="30" font-family="Arial">⌘</text>
+  <text class="node" x="795" y="320" text-anchor="middle">GitHub</text>
+  <text class="detail" x="795" y="345" text-anchor="middle">소스 코드 관리</text>
+
+  <rect class="card" x="980" y="205" width="230" height="155" rx="18"/>
+  <rect x="1062" y="229" width="66" height="53" rx="10" fill="#eef4ff"/><path d="M1080 250h30m-30 12h30" stroke="#377dff" stroke-width="4"/><circle cx="1081" cy="250" r="3" fill="#377dff"/><circle cx="1109" cy="262" r="3" fill="#377dff"/>
+  <text class="node" x="1095" y="320" text-anchor="middle">GitHub Actions</text>
+  <text class="detail" x="1095" y="345" text-anchor="middle">테스트 · 빌드 · EC2 배포</text>
+
+  <path class="blue" d="M605 270H700"/><text class="arrow-label" x="652" y="252" text-anchor="middle" fill="#377dff">push · merge</text>
+  <path class="blue" d="M890 280H980"/><text class="arrow-label" x="935" y="262" text-anchor="middle" fill="#377dff">workflow</text>
+
+  <!-- Cloud -->
+  <rect class="container" x="70" y="430" width="1660" height="735" rx="30"/>
+  <text class="group" x="100" y="472">AWS Cloud · ap-northeast-2</text>
+
+  <rect class="ec2" x="390" y="500" width="1080" height="610" rx="28"/>
+  <rect x="425" y="520" width="255" height="43" rx="12" fill="#fff2df"/>
+  <text x="552" y="549" text-anchor="middle" font-family="Arial, 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700" fill="#c66a00">EC2 · Docker Compose</text>
+
+  <!-- compose network -->
+  <rect class="compose" x="435" y="590" width="990" height="455" rx="22"/>
+  <text class="node-small" x="465" y="623">Docker network</text>
+
+  <!-- Frontend -->
+  <rect class="card" x="475" y="670" width="205" height="255" rx="20"/>
+  <rect x="535" y="697" width="85" height="47" rx="10" fill="#e9f7ef"/><text x="578" y="728" text-anchor="middle" font-family="Arial" font-weight="700" font-size="21" fill="#169b62">Nginx</text>
+  <text class="node" x="578" y="787" text-anchor="middle">Frontend</text>
+  <text class="node-small" x="578" y="817" text-anchor="middle">React · TypeScript</text>
+  <text class="detail" x="578" y="849" text-anchor="middle">정적 파일 제공</text>
+  <text class="detail" x="578" y="874" text-anchor="middle">/api 프록시</text>
+
+  <!-- Backend -->
+  <rect class="card" x="760" y="650" width="250" height="300" rx="20"/>
+  <circle cx="885" cy="715" r="39" fill="#dcfce7"/><text x="885" y="725" text-anchor="middle" font-family="Arial" font-weight="700" font-size="28" fill="#16a34a">SB</text>
+  <text class="node" x="885" y="790" text-anchor="middle">Backend API</text>
+  <text class="node-small" x="885" y="820" text-anchor="middle">Spring Boot · Java 17</text>
+  <text class="detail" x="885" y="851" text-anchor="middle">JWT 인증 · REST API</text>
+  <text class="detail" x="885" y="876" text-anchor="middle">JPA · 감정 트렌드</text>
+  <text class="detail" x="885" y="901" text-anchor="middle">Swagger / OpenAPI</text>
+
+  <!-- Gemini service -->
+  <rect class="card" x="1090" y="670" width="220" height="255" rx="20"/>
+  <circle cx="1200" cy="718" r="38" fill="#d8f7f3"/><text x="1200" y="728" text-anchor="middle" font-family="Arial" font-weight="700" font-size="26" fill="#0f766e">API</text>
+  <text class="node" x="1200" y="787" text-anchor="middle">AI 분석 서버</text>
+  <text class="node-small" x="1200" y="817" text-anchor="middle">FastAPI · Python</text>
+  <text class="detail" x="1200" y="849" text-anchor="middle">프롬프트 생성</text>
+  <text class="detail" x="1200" y="874" text-anchor="middle">응답 검증 · 변환</text>
+
+  <!-- MySQL -->
+  <rect class="card" x="770" y="982" width="230" height="95" rx="18"/>
+  <ellipse cx="825" cy="1014" rx="28" ry="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><path d="M797 1014v27c0 13 56 13 56 0v-27" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><ellipse cx="825" cy="1041" rx="28" ry="9" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+  <text class="node-small" x="900" y="1021">MySQL 8.4</text><text class="detail" x="900" y="1048">사용자 · 일기 · 분석 결과</text>
+
+  <!-- External Gemini -->
+  <rect class="card" x="1510" y="675" width="180" height="210" rx="20"/>
+  <circle cx="1600" cy="730" r="37" fill="#f3e8ff"/><text x="1600" y="742" text-anchor="middle" font-family="Arial" font-size="32" font-weight="700" fill="#7e22ce">✦</text>
+  <text class="node" x="1600" y="800" text-anchor="middle">Gemini</text>
+  <text class="node-small" x="1600" y="829" text-anchor="middle">Flash API</text>
+  <text class="detail" x="1600" y="856" text-anchor="middle">감정 · 점수 · 피드백</text>
+
+  <!-- User path -->
+  <path class="red" d="M210 330V610H475V670"/><text class="arrow-label" x="287" y="594" fill="#e85d5d">HTTPS :80 · React 정적 파일</text>
+  <path class="red" d="M680 795H760"/><text class="arrow-label" x="720" y="777" text-anchor="middle" fill="#e85d5d">/api</text>
+  <path d="M760 825H680" fill="none" stroke="#e85d5d" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow-red)"/>
+  <text class="arrow-label" x="720" y="850" text-anchor="middle" fill="#e85d5d">JSON 응답</text>
+
+  <!-- Internal paths -->
+  <path class="gray" d="M885 950V982"/><text class="arrow-label" x="906" y="973" fill="#4c5668">JPA</text>
+  <path class="purple" d="M1010 780H1090"/><text class="arrow-label" x="1050" y="758" text-anchor="middle" fill="#8a60dc">POST /analyze</text>
+  <path class="purple" d="M1310 780H1510"/><text class="arrow-label" x="1410" y="758" text-anchor="middle" fill="#8a60dc">Gemini API</text>
+  <path d="M1510 835H1310" fill="none" stroke="#8a60dc" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow-purple)"/>
+  <text class="arrow-label" x="1410" y="861" text-anchor="middle" fill="#8a60dc">감정 점수 · 피드백</text>
+
+  <!-- deployment path -->
+  <path class="blue" d="M1095 360V545H1330V650"/><text class="arrow-label" x="1210" y="527" text-anchor="middle" fill="#377dff">main 브랜치 · 테스트/빌드 성공 후 배포</text>
+  <text class="detail" x="1110" y="580">docker compose -f docker-compose.prod.yml up -d --build</text>
+
+  <!-- notes -->
+  <rect x="125" y="955" width="560" height="145" rx="18" fill="#fffaf0" stroke="#f3c87c" stroke-width="2" stroke-dasharray="7 5"/>
+  <text class="node-small" x="155" y="992">배포 안정성</text>
+  <text class="detail" x="155" y="1024">• MySQL healthcheck 후 Backend 시작</text>
+  <text class="detail" x="155" y="1052">• Nginx가 Docker 내부 DNS로 Backend 프록시</text>
+  <text class="detail" x="155" y="1080">• GitHub Actions가 배포 후 /api/health 확인</text>
+
+  <text class="detail" x="70" y="1205">AI Diary · architecture diagram · 2026-12</text>
+</svg>

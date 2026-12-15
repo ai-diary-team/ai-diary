@@ -72,6 +72,12 @@ flowchart LR
 - **데이터베이스**: 일기와 감정 분석 결과를 저장합니다.
 - **AI 분석 서버**: 일기 내용을 Gemini AI에 전달하고 분석 결과를 받습니다.
 
+### 상세 아키텍처와 배포 흐름
+
+![AI Diary 상세 아키텍처](docs/ai-diary-architecture-detailed.svg)
+
+사용자 요청은 Nginx가 제공하는 React 화면에서 시작해 Spring Boot API로 전달됩니다. API는 MySQL에 일기와 분석 결과를 저장하고, 감정 분석이 필요한 경우 Docker 내부 FastAPI 서버를 거쳐 Gemini API를 호출합니다. `main` 브랜치 배포는 GitHub Actions가 테스트·빌드·EC2의 Docker Compose 재시작과 헬스 체크까지 수행합니다.
+
 ## 기술 스택
 
 | 구분 | 사용 기술 | 역할 |
