@@ -233,6 +233,16 @@ docker compose up -d
 | `GET /api/emotions/trends?days=30` | 인덱스 전 / 20회 | `30.81 ms` |
 | 같은 요청 | 인덱스 후 / 20회 | `12.17 ms` (60.5% 감소) |
 
+### 테스트와 코드 커버리지
+
+로그인, 일기 CRUD, 감정 분석 API, Gemini 연동 흐름을 포함한 자동 테스트 **18개**를 실행합니다. JaCoCo로 측정한 라인 커버리지는 **73.6%**(전체 417줄 중 307줄)입니다.
+
+```bash
+./gradlew test
+```
+
+명령이 끝나면 HTML 커버리지 보고서는 `build/reports/jacoco/test/html/index.html`에서 확인할 수 있습니다. 테스트 실행 때마다 JaCoCo 보고서도 함께 새로 생성됩니다.
+
 ## 로컬에서 실행하기
 
 ### 가장 간단한 방법: Docker로 API 서버 실행하기
